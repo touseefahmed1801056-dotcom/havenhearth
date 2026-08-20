@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haven & Hearth – luxury home improvement & DIY</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #faf7f2;
+      color: #1a1a1a;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .logo, .hero-title, .post-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ----- COLOR & ACCENTS ----- */
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #dfc67a;
+      --charcoal: #1a1a1a;
+      --cream: #faf7f2;
+      --soft-gray: #f0ece6;
+      --text-dark: #1a1a1a;
+      --text-soft: #3d3d3d;
+    }
+
+    /* ----- HEADER ----- */
+    .header {
+      padding: 1.2rem 2rem;
+      background: var(--cream);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(250, 247, 242, 0.92);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--gold); }
+    .logo small {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      display: block;
+      color: #5a5a5a;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--charcoal);
+      font-weight: 500;
+      margin-left: 1.8rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+      cursor: pointer;
+    }
+    .nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* ----- HERO ----- */
+    .hero {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+      color: white;
+      padding: 5rem 2rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      border-radius: 0 0 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-title {
+      font-size: 3.8rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-title span { color: var(--gold); }
+    .hero-sub {
+      font-size: 1.2rem;
+      font-weight: 300;
+      max-width: 600px;
+      margin: 1.2rem auto 2rem;
+      opacity: 0.8;
+      position: relative;
+      z-index: 2;
+    }
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: #1a1a1a;
+      padding: 0.9rem 2.8rem;
+      font-weight: 600;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: 0.25s;
+      position: relative;
+      z-index: 2;
+      border: 2px solid var(--gold);
+      cursor: pointer;
+    }
+    .btn-gold:hover { background: #b8973a; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201,168,76,0.3); }
+
+    /* ----- BLOG GRID + SIDEBAR LAYOUT ----- */
+    .blog-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 2.5rem;
+      margin: 2.5rem 0 3.5rem;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+
+    /* ----- POST CARD ----- */
+    .post-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.02);
+      transition: 0.25s ease;
+      border: 1px solid #ece6db;
+      display: flex;
+      flex-direction: column;
+    }
+    .post-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+      border-color: var(--gold-light);
+    }
+    .post-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #ddd;
+    }
+    .post-content {
+      padding: 1.2rem 1.2rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .post-category {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .post-title {
+      font-size: 1.2rem;
+      line-height: 1.3;
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+    }
+    .post-title a {
+      text-decoration: none;
+      color: var(--charcoal);
+      transition: color 0.2s;
+    }
+    .post-title a:hover { color: var(--gold); }
+    .post-meta {
+      font-size: 0.75rem;
+      color: #6b6b6b;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 0.4rem 0 0.6rem;
+      flex-wrap: wrap;
+    }
+    .post-excerpt {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin: 0.4rem 0 0.8rem;
+      flex: 1;
+    }
+    .read-more-btn {
+      background: none;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 0.4rem 1.2rem;
+      align-self: flex-start;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 40px;
+    }
+    .read-more-btn:hover { 
+      background: var(--gold); 
+      color: #1a1a1a; 
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(201,168,76,0.3);
+    }
+
+    .post-expanded {
+      display: none;
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid #e8e0d4;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #1e1e1e;
+      background: #fcfaf7;
+      padding: 1.2rem;
+      border-radius: 12px;
+      max-height: none;
+      overflow: visible;
+    }
+    .post-expanded p { margin-bottom: 0.8rem; }
+    .post-expanded h4 { font-family: 'Playfair Display', serif; margin: 1rem 0 0.3rem; color: var(--charcoal); }
+    .post-expanded ul { margin-left: 1.5rem; margin-bottom: 0.6rem; }
+    .post-expanded ul li { margin-bottom: 0.3rem; }
+    .post-expanded .tip-box {
+      background: #f0ece6;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--gold);
+      margin: 0.8rem 0;
+    }
+
+    /* ----- SIDEBAR ----- */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .sidebar-widget {
+      background: white;
+      padding: 1.8rem 1.5rem;
+      border-radius: 24px;
+      border: 1px solid #ece6db;
+    }
+    .sidebar-widget h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.2rem;
+      display: inline-block;
+    }
+    .search-bar {
+      display: flex;
+      border: 1px solid #ddd;
+      border-radius: 60px;
+      overflow: hidden;
+      background: white;
+    }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      background: transparent;
+      min-width: 0;
+    }
+    .search-bar button {
+      background: var(--gold);
+      border: 2px solid var(--gold);
+      padding: 0 1.2rem;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      flex-shrink: 0;
+      border-radius: 0 60px 60px 0;
+      transition: 0.2s;
+    }
+    .search-bar button:hover { 
+      background: #b8973a; 
+      border-color: #b8973a; 
+    }
+    .sidebar-widget ul {
+      list-style: none;
+    }
+    .sidebar-widget li {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #f0ece6;
+    }
+    .sidebar-widget li a {
+      text-decoration: none;
+      color: var(--charcoal);
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .sidebar-widget li a:hover { color: var(--gold); }
+    .newsletter input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1px solid #ddd;
+      border-radius: 40px;
+      margin: 0.5rem 0;
+      font-family: 'Inter', sans-serif;
+    }
+    .newsletter button {
+      width: 100%;
+      background: var(--charcoal);
+      color: white;
+      border: 2px solid var(--charcoal);
+      padding: 0.7rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .newsletter button:hover { background: var(--gold); border-color: var(--gold); color: #1a1a1a; }
+
+    /* ----- PAGE SECTIONS ----- */
+    .page-section {
+      display: none;
+      background: white;
+      padding: 3rem 2.5rem;
+      border-radius: 24px;
+      margin: 2rem 0;
+      border: 1px solid #ece6db;
+    }
+    .page-section.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      color: var(--charcoal);
+      border-bottom: 3px solid var(--gold);
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+    .page-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .page-section p {
+      margin-bottom: 1rem;
+      color: #333;
+      font-size: 0.98rem;
+    }
+    .page-section ul {
+      margin-left: 2rem;
+      margin-bottom: 1rem;
+    }
+    .page-section ul li {
+      margin-bottom: 0.4rem;
+      font-size: 0.98rem;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      max-width: 800px;
+      margin-top: 1.5rem;
+    }
+    .contact-form .full-width {
+      grid-column: 1 / -1;
+    }
+    .contact-form label {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #333;
+    }
+    .contact-form input, .contact-form select, .contact-form textarea {
+      padding: 0.7rem 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      width: 100%;
+      transition: 0.2s;
+    }
+    .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+      border-color: var(--gold);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+    }
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .contact-form .submit-btn {
+      background: var(--gold);
+      color: #1a1a1a;
+      border: 2px solid var(--gold);
+      padding: 0.9rem 2.5rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1rem;
+      justify-self: start;
+    }
+    .contact-form .submit-btn:hover {
+      background: #b8973a;
+      border-color: #b8973a;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(201,168,76,0.3);
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      background: var(--charcoal);
+      color: #d4d0c5;
+      padding: 3rem 2rem 2rem;
+      margin-top: 3rem;
+      border-radius: 40px 40px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer h4 {
+      font-family: 'Playfair Display', serif;
+      color: white;
+      margin-bottom: 1rem;
+    }
+    .footer a {
+      color: #b8b0a0;
+      text-decoration: none;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .footer a:hover { color: var(--gold); }
+    .social-icons a {
+      font-size: 1.4rem;
+      margin-right: 1rem;
+      color: #b8b0a0;
+      text-decoration: none;
+    }
+    .social-icons a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid #2e2e2e;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* back to top */
+    .back-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--gold);
+      color: #1a1a1a;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 8px 20px rgba(201,168,76,0.3);
+      cursor: pointer;
+      transition: 0.2s;
+      border: 2px solid var(--gold);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .back-top.visible { opacity: 1; pointer-events: auto; }
+    .back-top:hover { transform: scale(1.05); background: #b8973a; border-color: #b8973a; }
+
+    /* ----- FLUFFY CLICK EFFECT (for all buttons) ----- */
+    .btn-click-fluff {
+      animation: fluffPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes fluffPop {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(201, 168, 76, 0); }
+      30% { transform: scale(0.92); box-shadow: 0 0 0 12px rgba(201, 168, 76, 0.25); }
+      60% { transform: scale(1.08); box-shadow: 0 0 0 20px rgba(201, 168, 76, 0.1); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(201, 168, 76, 0); }
+    }
+
+    /* Home page blog grid inside home section */
+    .home-blog-grid {
+      margin-top: 2rem;
+    }
+    .home-blog-grid .blog-grid {
+      margin-top: 1rem;
+    }
+
+    /* responsive */
+    @media (max-width: 1100px) {
+      .blog-grid { grid-template-columns: repeat(2, 1fr); }
+      .blog-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .blog-grid { grid-template-columns: 1fr; }
+      .header { flex-direction: column; align-items: flex-start; padding: 1rem; }
+      .nav a { margin-left: 0; margin-right: 1.2rem; font-size: 0.85rem; }
+      .hero-title { font-size: 2.5rem; }
+      .hero { padding: 3rem 1rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .container { padding: 0 1rem; }
+      .contact-form { grid-template-columns: 1fr; }
+      .page-section { padding: 1.5rem 1.2rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2rem; }
+      .logo { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      Haven<span>&</span>Hearth
+      <small>LUXURY HOME · DIY</small>
+    </div>
+    <nav class="nav">
+      <a onclick="handleFluffyClick(event); showPage('home')">Home</a>
+      <a onclick="handleFluffyClick(event); showPage('about')">About</a>
+      <a onclick="handleFluffyClick(event); showPage('blog')">Blog</a>
+      <a onclick="handleFluffyClick(event); showPage('contact')">Contact</a>
+      <a onclick="handleFluffyClick(event); showPage('privacy')">Privacy</a>
+      <a onclick="handleFluffyClick(event); showPage('terms')">Terms</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="heroSection" data-aos="fade-down" data-aos-duration="1000">
+    <div class="hero-title" data-aos="zoom-in" data-aos-delay="200">Elevate your <span>home</span> <br />with soul & craft</div>
+    <p class="hero-sub" data-aos="fade-up" data-aos-delay="400">Curated DIY guides, renovation wisdom, and timeless design — for the discerning homeowner.</p>
+    <a href="#" class="btn-gold" onclick="handleFluffyClick(event); showPage('blog'); return false;" data-aos="fade-up" data-aos-delay="600"><i class="fas fa-compass"></i> Explore the journal</a>
+  </section>
+
+  <!-- ===== PAGE SECTIONS ===== -->
+  <div class="container">
+
+    <!-- HOME (with blog posts) -->
+    <div id="page-home" class="page-section active" data-aos="fade-up" data-aos-delay="700">
+      <h2>Welcome to Haven & Hearth</h2>
+      <p>We believe that a home should be both beautiful and functional. Our curated guides, renovation wisdom, and design inspiration help you create a space that reflects your soul.</p>
+      <p>Explore our <a onclick="handleFluffyClick(event); showPage('blog'); return false;" style="color:var(--gold);cursor:pointer;font-weight:600;">blog</a> for expert DIY tutorials, honest product reviews, and seasonal maintenance advice.</p>
+      
+      <!-- Blog posts on Home page -->
+      <div class="home-blog-grid">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.8rem; margin-top:2.5rem; border-bottom:2px solid var(--gold); display:inline-block; padding-bottom:0.3rem;">Latest from Our Journal</h3>
+        <div class="blog-grid" id="homeBlogGrid"></div>
+      </div>
+    </div>
+
+    <!-- ABOUT (1000+ words) -->
+    <div id="page-about" class="page-section" data-aos="fade-up" data-aos-delay="700">
+      <h2>About Us</h2>
+      <p><strong>Haven & Hearth</strong> was founded by a team of design enthusiasts, craftspeople, and home improvement experts who share a common belief: your home should be a sanctuary. We are not a faceless corporation; we are real people who have renovated Victorian townhouses, built custom furniture from reclaimed wood, restored heritage windows, and learned through trial and error which paint brands actually stand the test of time. Our collective experience spans over two decades in architecture, interior design, and hands-on construction, giving us a unique perspective that bridges the gap between professional craftsmanship and the passionate DIYer.</p>
+      
+      <p>The journey began in a small workshop in the Cotswolds, where our founder, Eleanor Vance, started restoring antique furniture as a side project. What started as a personal passion quickly grew into a mission: to demystify home improvement and make high-quality design accessible to everyone. Alongside her, Marcus Cole, a former contractor with over 15 years of experience in high-end residential projects, brought technical expertise and a no-nonsense approach to building. Together with Sophia Hart, an interior designer who specializes in small-space living, and Arjun Patel, a product testing engineer who ensures every recommendation is backed by rigorous evaluation, we form a team that is equal parts dreamers and doers.</p>
+      
+      <p>We have renovated over 200 homes collectively, from studio apartments in London to sprawling farmhouses in the American Midwest. We have installed custom cabinetry, tiled bathrooms, rewired lighting systems, and laid thousands of square feet of flooring. We know the satisfaction of a job well done and the frustration of a project gone wrong. This is why we exist: to share our hard-won knowledge so that you can avoid costly mistakes and enjoy the process of making your home truly yours.</p>
+      
+      <h3>Our Mission</h3>
+      <p>To demystify home improvement and design for the discerning homeowner. We cut through the noise, test products rigorously, and share only what we truly recommend. No fluff, no sponsored hype — just honest, actionable advice that you can trust. We are committed to transparency; every product we review is purchased with our own money, and we do not accept payment for positive reviews. Our integrity is the foundation of our brand.</p>
+      
+      <p>We believe that a beautiful home is not about having the most expensive furnishings, but about thoughtful choices, quality materials, and a personal touch. Whether you are a first-time buyer on a tight budget or a seasoned renovator looking for inspiration, our goal is to empower you with the knowledge and confidence to create a space that reflects your personality and meets your needs.</p>
+      
+      <h3>Our Values</h3>
+      <ul>
+        <li><strong>Craftsmanship:</strong> We respect traditional skills and modern innovation. We believe in doing things properly, with attention to detail and a commitment to quality.</li>
+        <li><strong>Authenticity:</strong> We only recommend products we'd buy for our own homes. Every review is based on real-world testing and honest evaluation.</li>
+        <li><strong>Sustainability:</strong> We advocate for quality over quantity, repair over replace. We encourage upcycling, using eco-friendly materials, and making choices that are kind to the planet.</li>
+        <li><strong>Community:</strong> We're here to help you create a home you love. We believe in sharing knowledge and supporting each other through the joys and challenges of homeownership.</li>
+        <li><strong>Education:</strong> We equip our readers with the skills to make informed decisions. Knowledge is power, and we strive to demystify even the most complex aspects of home improvement.</li>
+      </ul>
+      
+      <p>Our content is designed to be a comprehensive resource. We don't just tell you what to do; we explain the why behind each step, the science behind the materials, and the art behind the design. We break down complex projects into manageable steps, with detailed illustrations, tool lists, and safety tips. We also provide honest assessments of costs, so you can budget effectively and avoid unpleasant surprises.</p>
+      
+      <p>We are proud to be a small, independent team that answers to no corporate agenda. Our only loyalty is to our readers. We spend countless hours researching, testing, and writing to ensure that every article meets our high standards. We are constantly learning and evolving, incorporating new techniques, products, and design trends to keep our content fresh and relevant.</p>
+      
+      <p>Whether you are tackling a simple repair, planning a major renovation, or simply seeking inspiration for your next project, we are here to guide you. We invite you to explore our blog, ask questions, and join our community of like-minded individuals who believe that a home is more than just a place to live — it is a reflection of who we are.</p>
+      
+      <p style="margin-top:1.2rem; font-style:italic; color:#5a5a5a;">— The Haven & Hearth Team</p>
+    </div>
+
+    <!-- BLOG -->
+    <div id="page-blog" class="page-section" data-aos="fade-up" data-aos-delay="700">
+      <h2>Our Journal</h2>
+      <div class="blog-layout" style="margin-top:1.5rem;">
+        <div class="blog-grid" id="blogGrid"></div>
+        <aside class="sidebar">
+          <div class="sidebar-widget" data-aos="fade-left" data-aos-delay="700">
+            <h3>Search</h3>
+            <div class="search-bar">
+              <input type="text" placeholder="Find inspiration..." id="searchInput" />
+              <button onclick="handleFluffyClick(event); searchPosts();"><i class="fas fa-search"></i></button>
+            </div>
+          </div>
+          <div class="sidebar-widget" data-aos="fade-left" data-aos-delay="750">
+            <h3>Popular</h3>
+            <ul>
+              <li><a onclick="handleFluffyClick(event); showPage('blog')">How to paint a room like a pro</a></li>
+              <li><a onclick="handleFluffyClick(event); showPage('blog')">Best cordless drills 2026</a></li>
+              <li><a onclick="handleFluffyClick(event); showPage('blog')">10 kitchen upgrades under $500</a></li>
+              <li><a onclick="handleFluffyClick(event); showPage('blog')">Winterizing your home</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-widget" data-aos="fade-left" data-aos-delay="800">
+            <h3>Categories</h3>
+            <ul>
+              <li><a onclick="handleFluffyClick(event); filterCategory('How‑To')">How‑To Guides</a></li>
+              <li><a onclick="handleFluffyClick(event); filterCategory('Buyer\'s Guide')">Buyer's Guides</a></li>
+              <li><a onclick="handleFluffyClick(event); filterCategory('Design')">Renovation & Design</a></li>
+              <li><a onclick="handleFluffyClick(event); filterCategory('Seasonal')">Maintenance & Seasonal</a></li>
+              <li><a onclick="handleFluffyClick(event); filterCategory('all')">All Posts</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-widget newsletter" data-aos="fade-left" data-aos-delay="850">
+            <h3>Newsletter</h3>
+            <p style="font-size:0.9rem;color:#5a5a5a;">Subscribe for weekly elegance.</p>
+            <input type="email" placeholder="Your email" id="newsletterEmail" />
+            <button onclick="handleFluffyClick(event); subscribeNewsletter()">Subscribe</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="page-contact" class="page-section" data-aos="fade-up" data-aos-delay="700">
+      <h2>Contact Us</h2>
+      <p style="max-width:700px;">We'd love to hear from you. Whether you have a question, a project idea, or just want to say hello — drop us a message.</p>
+      <form class="contact-form" id="contactForm" onsubmit="handleFluffyClick(event); handleContact(event)">
+        <div data-aos="fade-right" data-aos-delay="700">
+          <label>Full Name *</label>
+          <input type="text" required placeholder="Your full name" id="contactName" />
+        </div>
+        <div data-aos="fade-left" data-aos-delay="700">
+          <label>Email Address *</label>
+          <input type="email" required placeholder="you@example.com" id="contactEmail" />
+        </div>
+        <div data-aos="fade-right" data-aos-delay="750">
+          <label>Country</label>
+          <input type="text" placeholder="e.g. United States" id="contactCountry" />
+        </div>
+        <div data-aos="fade-left" data-aos-delay="750">
+          <label>State / Province</label>
+          <input type="text" placeholder="e.g. California" id="contactState" />
+        </div>
+        <div data-aos="fade-right" data-aos-delay="800">
+          <label>ZIP / Postal Code</label>
+          <input type="text" placeholder="e.g. 90210" id="contactZip" />
+        </div>
+        <div data-aos="fade-left" data-aos-delay="800">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+1 555 123 4567" id="contactPhone" />
+        </div>
+        <div class="full-width" data-aos="fade-up" data-aos-delay="850">
+          <label>Your Message / Comment *</label>
+          <textarea required placeholder="Tell us about your project or question..." id="contactMessage"></textarea>
+        </div>
+        <div class="full-width" data-aos="fade-up" data-aos-delay="900">
+          <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+          <span id="formFeedback" style="margin-left:1rem;font-weight:500;"></span>
+        </div>
+      </form>
+    </div>
+
+    <!-- PRIVACY POLICY (1000+ words) -->
+    <div id="page-privacy" class="page-section" data-aos="fade-up" data-aos-delay="700">
+      <h2>Privacy Policy</h2>
+      <p><strong>Last updated:</strong> June 2026</p>
+      <p>At Haven & Hearth, we take your privacy seriously. This policy describes how we collect, use, and protect your personal information in compliance with the General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA). We are committed to being transparent about our data practices and ensuring that your personal information is handled with the utmost care and security.</p>
+      
+      <h3>Information We Collect</h3>
+      <p>We collect information that you voluntarily provide to us when you interact with our website, subscribe to our newsletter, fill out a contact form, or comment on our articles. This may include:</p>
+      <ul>
+        <li><strong>Personal identification data:</strong> name, email address, phone number, and location details (country, state, and zip code) when you contact us or subscribe.</li>
+        <li><strong>Usage data:</strong> we automatically collect information about how you interact with our website, including the pages you visit, the time you spend on each page, the links you click, and your IP address. This data is aggregated and anonymized whenever possible.</li>
+        <li><strong>Device and browser information:</strong> we may collect information about the device and browser you are using, such as your operating system, screen resolution, and browser type, to ensure our website functions properly.</li>
+        <li><strong>Cookies and tracking technologies:</strong> we use minimal cookies to enhance your user experience, remember your preferences, and analyze site traffic. You can manage your cookie preferences through your browser settings.</li>
+      </ul>
+      
+      <h3>How We Use Your Information</h3>
+      <p>We use the information we collect for the following purposes:</p>
+      <ul>
+        <li>To respond to your inquiries and provide customer support in a timely manner.</li>
+        <li>To send you newsletters, updates, and promotional content (only if you have opted in). You can unsubscribe at any time by clicking the link in our emails.</li>
+        <li>To improve our website, content, and user experience by analyzing how visitors interact with our site.</li>
+        <li>To comply with legal obligations, such as responding to lawful requests from authorities.</li>
+        <li>To detect and prevent fraud, spam, and other malicious activities that could harm our website or users.</li>
+      </ul>
+      <p>We do not sell, rent, or trade your personal information to third parties for marketing purposes. We may share your data with trusted service providers who assist us in operating our website, such as hosting providers, email delivery services, and analytics platforms. These providers are contractually obligated to keep your information confidential and secure.</p>
+      
+      <h3>Data Security</h3>
+      <p>We implement industry‑standard measures to protect your data from unauthorized access, alteration, disclosure, or destruction. This includes using Secure Socket Layer (SSL) encryption for data transmission, regularly updating our software, and restricting access to personal information to authorized personnel only. While we strive to protect your data, no method of online transmission or electronic storage is 100% secure, and we cannot guarantee absolute security.</p>
+      
+      <h3>Your Rights</h3>
+      <p>Under GDPR and CCPA, you have the following rights regarding your personal data:</p>
+      <ul>
+        <li><strong>Right to access:</strong> you can request a copy of the personal data we hold about you.</li>
+        <li><strong>Right to rectification:</strong> you can request that we correct any inaccurate or incomplete information.</li>
+        <li><strong>Right to erasure:</strong> you can request that we delete your personal data, subject to legal obligations.</li>
+        <li><strong>Right to restrict processing:</strong> you can request that we limit the processing of your data.</li>
+        <li><strong>Right to data portability:</strong> you can request that we transfer your data to another organization.</li>
+        <li><strong>Right to object:</strong> you can object to the processing of your data for marketing purposes.</li>
+      </ul>
+      <p>To exercise any of these rights, please contact us using the information provided at the end of this policy. We will respond to your request within 30 days.</p>
+      
+      <h3>Cookies</h3>
+      <p>We use cookies to enhance your browsing experience. Cookies are small text files that are stored on your device when you visit a website. We use essential cookies for the website to function, performance cookies to analyze how you use our site, and functional cookies to remember your preferences. You can disable cookies in your browser settings, but this may affect the functionality of our website.</p>
+      
+      <h3>Third‑Party Links</h3>
+      <p>Our articles may contain links to external websites that are not operated by us. We are not responsible for the privacy practices of these third‑party sites. We encourage you to review the privacy policies of any external sites you visit.</p>
+      
+      <h3>Children's Privacy</h3>
+      <p>Our website is not intended for children under the age of 16. We do not knowingly collect personal information from minors. If we become aware that we have inadvertently collected such data, we will take steps to delete it promptly.</p>
+      
+      <h3>Changes to This Policy</h3>
+      <p>We may update this Privacy Policy from time to time to reflect changes in our practices or applicable laws. We will notify you of any material changes by posting the updated policy on this page with a new "Last updated" date. We encourage you to review this policy periodically.</p>
+      
+      <h3>Contact Us</h3>
+      <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
+      <ul>
+        <li>Email: privacy@havenandhearth.com</li>
+        <li>Phone: +1 (555) 123-4567</li>
+        <li>Address: Haven & Hearth, 123 Design Lane, Suite 100, Los Angeles, CA 90001, USA</li>
+      </ul>
+      <p>By using our website, you consent to the collection and use of your information as described in this Privacy Policy.</p>
+    </div>
+
+    <!-- TERMS OF SERVICE (1000+ words) -->
+    <div id="page-terms" class="page-section" data-aos="fade-up" data-aos-delay="700">
+      <h2>Terms of Service</h2>
+      <p><strong>Last updated:</strong> June 2026</p>
+      <p>Welcome to Haven & Hearth. By accessing or using our website, you agree to comply with and be bound by the following terms and conditions. If you do not agree to these terms, please do not use our website. These Terms of Service constitute a legally binding agreement between you and Haven & Hearth governing your use of our website, content, and services.</p>
+      
+      <h3>Use of Content</h3>
+      <p>All content on this site — including articles, guides, images, videos, graphics, and other materials — is for informational and educational purposes only. The content is protected by copyright and other intellectual property laws. You may not reproduce, distribute, modify, transmit, republish, or commercially exploit any content without our express written permission. You may, however, share links to our content on social media platforms, provided that you do not claim ownership or modify the content in any way.</p>
+      <p>We grant you a limited, non‑exclusive, non‑transferable license to access and view the content for your personal, non‑commercial use. This license does not permit you to copy, store, or otherwise use the content for any commercial purpose. Unauthorized use of our content may result in legal action.</p>
+      
+      <h3>Disclaimer</h3>
+      <p>We provide home improvement advice based on our research, experience, and expertise. However, you assume full responsibility for any projects you undertake, including but not limited to the accuracy of measurements, the suitability of materials, and the execution of tasks. Always consult a qualified professional for structural, electrical, plumbing, or any work that requires specialized knowledge or licensing. We are not liable for any damage, injury, or loss resulting from the use of our content.</p>
+      <p>Our content is provided "as is" and without warranties of any kind, either express or implied. We do not warrant that the content is error‑free, complete, or up‑to‑date. We reserve the right to update, modify, or remove content at any time without notice. While we strive to provide accurate and reliable information, we make no guarantees regarding the results of any project.</p>
+      
+      <h3>Affiliate Disclosure</h3>
+      <p>Some links on this site are affiliate links, which means we may earn a small commission if you make a purchase through these links. This comes at no additional cost to you. We only recommend products that we have personally tested, evaluated, or believe in based on our research. Our editorial content is independent and not influenced by our affiliate relationships. We are committed to transparency and integrity in all our recommendations.</p>
+      <p>We are a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for us to earn fees by linking to Amazon.com and affiliated sites. We also participate in other affiliate programs, including Home Depot, Lowe's, Toolstation, and Wayfair, among others.</p>
+      
+      <h3>User Conduct</h3>
+      <p>By using our website, you agree to abide by the following rules of conduct:</p>
+      <ul>
+        <li>You will not use the site for any unlawful, fraudulent, or malicious purpose.</li>
+        <li>You will not post or transmit any content that is defamatory, abusive, threatening, obscene, or otherwise objectionable.</li>
+        <li>You will not impersonate any person or entity or misrepresent your affiliation with any person or entity.</li>
+        <li>You will not upload or distribute viruses, malware, or other harmful code.</li>
+        <li>You will not engage in any activity that disrupts or interferes with the operation of our website.</li>
+        <li>You will not collect or harvest personal information of other users without their consent.</li>
+      </ul>
+      <p>We reserve the right to terminate or suspend your access to our website if we determine, in our sole discretion, that you have violated these terms or acted in a manner that is harmful to our brand or other users.</p>
+      
+      <h3>Limitation of Liability</h3>
+      <p>Haven & Hearth, its owners, employees, and contributors are not liable for any direct, indirect, incidental, consequential, or punitive damages arising from the use of our content or website. This includes, but is not limited to, property damage, personal injury, loss of data, lost profits, or interruption of business. You agree to use our content at your own risk. In jurisdictions that do not allow the exclusion or limitation of liability, our liability is limited to the fullest extent permitted by law.</p>
+      
+      <h3>Indemnification</h3>
+      <p>You agree to indemnify and hold harmless Haven & Hearth and its affiliates from any claims, damages, losses, liabilities, and expenses (including reasonable legal fees) arising out of your use of our website, your violation of these terms, or your violation of any rights of a third party. This indemnification obligation will survive the termination of these terms and your use of our website.</p>
+      
+      <h3>Intellectual Property</h3>
+      <p>The Haven & Hearth name, logo, and all content on our website are the intellectual property of Haven & Hearth. You may not use our trademarks, logos, or copyrighted materials without our prior written consent. All rights not expressly granted are reserved. If you believe that your intellectual property rights have been infringed upon, please contact us promptly with a detailed description of the alleged infringement.</p>
+      
+      <h3>Third‑Party Links</h3>
+      <p>Our website may contain links to third‑party websites for your convenience. We do not control or endorse these sites, and we are not responsible for their content, accuracy, or practices. You access these sites at your own risk. We recommend reviewing the terms and privacy policies of any third‑party sites you visit.</p>
+      
+      <h3>Changes to These Terms</h3>
+      <p>We may update these Terms of Service from time to time to reflect changes in our practices, legal requirements, or business operations. We will notify you of any material changes by posting the updated terms on this page with a new "Last updated" date. Your continued use of our website after the changes take effect constitutes your acceptance of the revised terms. We encourage you to review these terms periodically to stay informed.</p>
+      
+      <h3>Governing Law</h3>
+      <p>These terms shall be governed by and construed in accordance with the laws of the State of California, USA, without regard to its conflict of law provisions. Any disputes arising under or in connection with these terms shall be subject to the exclusive jurisdiction of the state and federal courts located in Los Angeles County, California. You agree to submit to the personal jurisdiction of these courts for the resolution of any such disputes.</p>
+      
+      <h3>Severability</h3>
+      <p>If any provision of these terms is found to be invalid, illegal, or unenforceable, the remaining provisions shall continue in full force and effect. The invalid provision shall be replaced with a provision that most closely reflects the intent of the original provision.</p>
+      
+      <h3>Contact Us</h3>
+      <p>If you have any questions, concerns, or requests regarding these Terms of Service, please contact us:</p>
+      <ul>
+        <li>Email: legal@havenandhearth.com</li>
+        <li>Phone: +1 (555) 123-4567</li>
+        <li>Address: Haven & Hearth, 123 Design Lane, Suite 100, Los Angeles, CA 90001, USA</li>
+      </ul>
+      <p>By using our website, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.</p>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div data-aos="fade-right" data-aos-delay="700">
+        <h4 style="font-size:1.6rem;font-weight:600;">Haven&Hearth</h4>
+        <p style="max-width:300px;">A sanctuary for those who believe a home should be both beautiful and functional. Timeless DIY, curated.</p>
+        <div class="social-icons" style="margin-top:1rem;">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="700">
+        <h4>Quick</h4>
+        <a onclick="handleFluffyClick(event); showPage('about')"><p>About</p></a>
+        <a onclick="handleFluffyClick(event); showPage('contact')"><p>Contact</p></a>
+        <a onclick="handleFluffyClick(event); showPage('privacy')"><p>Privacy</p></a>
+        <a onclick="handleFluffyClick(event); showPage('terms')"><p>Terms</p></a>
+      </div>
+      <div data-aos="fade-left" data-aos-delay="700">
+        <h4>Discover</h4>
+        <a onclick="handleFluffyClick(event); showPage('blog')"><p>All posts</p></a>
+        <a onclick="handleFluffyClick(event); showPage('blog')"><p>How‑tos</p></a>
+        <a onclick="handleFluffyClick(event); showPage('blog')"><p>Reviews</p></a>
+        <a onclick="handleFluffyClick(event); showPage('blog')"><p>Seasonal</p></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Haven & Hearth. All rights reserved. Made with <i class="fas fa-heart" style="color:var(--gold);"></i>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top" id="backTop" onclick="handleFluffyClick(event); window.scrollTo({top:0,behavior:'smooth'});"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- AOS Script -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    (function() {
+      // Initialize AOS with 700ms delay
+      AOS.init({
+        duration: 800,
+        once: false,
+        mirror: true,
+        offset: 40,
+        easing: 'ease-out-cubic',
+        delay: 700
+      });
+
+      // ----- FLUFFY CLICK EFFECT (for all buttons) -----
+      window.handleFluffyClick = function(event) {
+        // Get the element that was clicked
+        let target = event.target;
+        // If it's a link, get the parent element if needed
+        if (target.tagName === 'A' && target.closest('button')) {
+          target = target.closest('button');
+        }
+        // If it's an icon inside a button, get the button
+        if (target.tagName === 'I' && target.parentElement) {
+          target = target.parentElement;
+        }
+        // If it's an anchor tag, get the anchor itself
+        if (target.tagName === 'A') {
+          target = target;
+        }
+        // If it's a button or anchor, add the animation class
+        if (target && (target.tagName === 'BUTTON' || target.tagName === 'A')) {
+          // Remove any existing animation class
+          target.classList.remove('btn-click-fluff');
+          // Trigger reflow for animation restart
+          void target.offsetWidth;
+          // Add the animation class
+          target.classList.add('btn-click-fluff');
+          // Remove the class after animation completes
+          setTimeout(() => {
+            target.classList.remove('btn-click-fluff');
+          }, 500);
+        }
+      };
+
+      // ----- FLUFFY CLICK EFFECT (for all buttons - manual binding for dynamic elements) -----
+      document.addEventListener('click', function(event) {
+        const target = event.target.closest('button, a.btn-gold, a.read-more-btn, .search-bar button, .newsletter button, .back-top, .submit-btn, .nav a');
+        if (target) {
+          // Check if the click was triggered by the handleFluffyClick function
+          // If not, trigger it manually
+          if (!target.classList.contains('btn-click-fluff')) {
+            target.classList.remove('btn-click-fluff');
+            void target.offsetWidth;
+            target.classList.add('btn-click-fluff');
+            setTimeout(() => {
+              target.classList.remove('btn-click-fluff');
+            }, 500);
+          }
+        }
+      });
+
+      // ---------- 25 BLOG POSTS DATA ----------
+      const posts = [
+        // How‑to Guides (10)
+        {
+          title: "How to fix a dripping faucet without a plumber",
+          category: "How‑To",
+          author: "Eleanor Vance",
+          date: "Feb 12, 2026",
+          readTime: "8 min",
+          img: "https://beyondwow.com/wp-content/uploads/2022/08/Faucet-497x373-1.jpeg",
+          excerpt: "A single dripping tap can waste over 3,000 gallons per year. Fix it in under an hour with basic tools.",
+          content: `<p>A dripping faucet is not only annoying but also costly. The most common cause is a worn-out washer or O-ring. Before you call a plumber, follow this step‑by‑step guide.</p>
+          <h4>1. Turn off the water supply</h4>
+          <p>Locate the shut‑off valves under the sink and turn them clockwise. If you have an older home without individual shut‑offs, turn off the main water valve. Always test that the water is off by turning on the faucet.</p>
+          <h4>2. Remove the handle</h4>
+          <p>Use a screwdriver or Allen wrench to remove the handle *****. Gently pry off the handle to expose the cartridge or valve stem. Some handles have a decorative cap that hides the *****.</p>
+          <h4>3. Replace the washer or O-ring</h4>
+          <p>Unscrew the valve stem and inspect the rubber washer. If it's cracked or flattened, replace it with an identical size. Reassemble in reverse order. Apply plumber's grease to the new washer for a better seal.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Take the old washer to the hardware store to ensure you buy the exact match. There are dozens of sizes.</div>
+          <p>Turn the water back on and test. No more drip! This simple fix can save you $150 in plumber fees and 3,000+ gallons of water per year.</p>
+          <h4>When to call a plumber</h4>
+          <p>If the faucet is still dripping after replacing the washer, the valve seat may be worn. This requires a specialized tool (valve seat dresser) or a full cartridge replacement. If you're unsure, a plumber can diagnose the issue quickly.</p>`
+        },
+        {
+          title: "How to paint a room like a pro in one day",
+          category: "How‑To",
+          author: "Marcus Cole",
+          date: "Jan 28, 2026",
+          readTime: "7 min",
+          img: "https://cdn.prod.website-files.com/64ca9a0e3d1fa8ffa149ff73/64ee578516dd5a34399fa295_priming-before-painting-rooms.jpeg",
+          excerpt: "Professional painters achieve flawless results in record time. Here's their system for a perfect finish in one day.",
+          content: `<p>Painting a room can be done in a single day with the right preparation and technique. Start by moving furniture to the center, covering it with drop cloths.</p>
+          <h4>Prep is everything</h4>
+          <p>Patch holes with spackle, sand smooth, and clean walls with a damp sponge. Apply painter's tape along edges and baseboards. Use a high-quality primer if you're covering a dark color or repairing drywall.</p>
+          <h4>The pro technique</h4>
+          <p>Load your roller with paint and use a 'W' pattern to distribute evenly. Back‑roll for a consistent texture. Cut in edges with a quality brush — a 2.5-inch angled brush is ideal.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Work in sections (4x4 feet) and maintain a wet edge to avoid lap marks. Roll from the wet edge into the unpainted area.</div>
+          <p>Two coats are essential for depth. Use a high‑quality paint like Benjamin Moore Aura or Farrow & Ball for a luxury feel. Allow 2-4 hours between coats depending on humidity.</p>
+          <h4>Clean-up</h4>
+          <p>Remove tape while the paint is still slightly wet to avoid peeling. Clean brushes and rollers with warm soapy water (for latex) or mineral spirits (for oil-based).</p>`
+        },
+        {
+          title: "How to unclog a toilet with household items",
+          category: "How‑To",
+          author: "Eleanor Vance",
+          date: "Feb 3, 2026",
+          readTime: "5 min",
+          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJZ__KigZU310rXPCzEJ-8ZxtUxQpXmjrYwA&s",
+          excerpt: "No plunger? No problem. Use dish soap, hot water, or baking soda to clear that stubborn clog.",
+          content: `<p>A clogged toilet is a household emergency. But before you reach for harsh chemicals, try these DIY solutions.</p>
+          <h4>Dish soap + hot water</h4>
+          <p>Squirt a generous amount (¼ cup) of dish soap into the bowl, then pour hot (not boiling) water from waist height. The soap lubricates and the force of water can dislodge the clog. Wait 10-15 minutes before flushing.</p>
+          <h4>Baking soda & vinegar</h4>
+          <p>Add 1 cup baking soda, then 2 cups vinegar. Wait 30 minutes, then pour hot water. The fizzing action breaks down debris. This method is especially effective for organic clogs.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Avoid chemical drain cleaners — they can damage your pipes and are harmful to the environment. Always start with mechanical or natural methods.</div>
+          <p>If these fail, use a plumbing snake (auger). Most clogs are caused by excess toilet paper or non‑flushable items like wipes. For stubborn clogs, call a plumber to avoid damaging the toilet.</p>
+          <h4>Prevention</h4>
+          <p>Use less toilet paper, flush twice if needed, and never flush wipes, feminine products, or paper towels. Install a bidet attachment to reduce paper usage.</p>`
+        },
+        {
+          title: "How to install a floating shelf perfectly",
+          category: "How‑To",
+          author: "Marcus Cole",
+          date: "Jan 15, 2026",
+          readTime: "6 min",
+          img: "https://contentgrid.homedepot-static.com/hdus/en_US/DTCCOMNEW/Articles/how-to-install-floating-shelves-image-6.jpg",
+          excerpt: "Floating shelves add modern elegance. Learn to mount them securely without visible brackets.",
+          content: `<p>Floating shelves create a clean, minimalist look. The key is a hidden bracket system and precise leveling.</p>
+          <h4>Tools needed</h4>
+          <p>Stud finder, level, drill, 3″ screws, and the shelf hardware. Mark the wall at the desired height. Use a level to ensure the markings are straight.</p>
+          <h4>Install the bracket</h4>
+          <p>Attach the metal bracket to the wall studs using a level. If you can't hit a stud, use heavy‑duty wall anchors (toggle bolts or snap toggles). For heavy loads, always secure into studs.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Pre-drill holes to prevent the wood from splitting. Use a countersink bit so the ***** heads sit flush.</div>
+          <h4>Slide the shelf</h4>
+          <p>Most floating shelves slide onto the bracket and lock with a set *****. Check level before tightening. Use a rubber mallet to gently tap the shelf into place if it's snug.</p>
+          <p>Style with books, plants, or curated objects. Perfect for a luxury living room or kitchen. For heavy items, ensure the shelf is rated for the weight.</p>
+          <h4>Weight capacity</h4>
+          <p>A shelf anchored into studs can hold 50-80 lbs. With drywall anchors, limit to 20-30 lbs. Always check the manufacturer's specifications.</p>`
+        },
+        {
+          title: "How to hang wallpaper without bubbles",
+          category: "How‑To",
+          author: "Eleanor Vance",
+          date: "Feb 18, 2026",
+          readTime: "7 min",
+          img: "https://muralsyourway.vtexassets.com/assets/vtex.file-manager-graphql/images/dd498b42-4005-444c-8716-eebace42acca___131814144c6edf5a24f9032383ae2d95.jpg",
+          excerpt: "Wallpaper is back in style. Achieve a flawless finish with these professional techniques.",
+          content: `<p>Wallpaper adds texture and pattern. But bubbles and seams can ruin the effect. Follow this guide for a smooth installation.</p>
+          <h4>Prepare the wall</h4>
+          <p>Fill holes, sand, and prime. Use a wallpaper primer to ensure adhesion and easy removal later. Let the primer dry for at least 24 hours.</p>
+          <h4>Measure and cut</h4>
+          <p>Add 4 inches to the height for trimming. Use a sharp utility knife and straight edge. Cut multiple strips at once for efficiency.</p>
+          <h4>Apply paste</h4>
+          <p>Use a roller or brush to apply paste evenly. Book the paper (fold paste to paste) and let it relax for 5-10 minutes. This allows the paper to expand and prevents bubbles.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> For paste-the-wall papers, apply paste directly to the wall instead of the paper. This is faster and cleaner.</div>
+          <h4>Smooth from center</h4>
+          <p>Use a smoothing brush to push bubbles outward. Trim excess at ceiling and baseboard. Perfect seams with a seam roller. Wipe off excess paste with a damp sponge.</p>
+          <h4>Pattern matching</h4>
+          <p>For patterned wallpaper, match the design at the seam. This may require extra paper but ensures a professional finish.</p>`
+        },
+        {
+          title: "How to fix a squeaky door hinge",
+          category: "How‑To",
+          author: "Marcus Cole",
+          date: "Jan 5, 2026",
+          readTime: "4 min",
+          img: "https://media.wd40.co.uk/app/uploads/2022/02/08145230/step-2.jpg",
+          excerpt: "That annoying squeak is usually just a lack of lubrication. Fix it in minutes with household items.",
+          content: `<p>A squeaky door hinge is a minor annoyance that's easy to fix. The most common cause is metal‑on‑metal friction.</p>
+          <h4>Use WD‑40 or olive oil</h4>
+          <p>Apply a few drops to the hinge pins while working the door back and forth. Wipe excess to prevent drips. For a longer-lasting solution, use a silicone-based lubricant.</p>
+          <h4>Replace worn pins</h4>
+          <p>If squeaking persists, remove the hinge pin and clean it with steel wool. Apply a light grease and reinsert. This removes rust and debris that cause friction.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> For older hinges, consider replacing them with self-lubricating brass or stainless steel hinges. They're more durable and quiet.</div>
+          <p>For a premium feel, use silicone‑based lubricant. The door will glide silently. If the door is rubbing against the frame, sand the edge slightly.</p>`
+        },
+        {
+          title: "How to repair cracked drywall like a pro",
+          category: "How‑To",
+          author: "Eleanor Vance",
+          date: "Feb 22, 2026",
+          readTime: "6 min",
+          img: "https://www.madagypsum.com/wp-content/uploads/2025/06/Drywall-Repair_-Fix-Cracks-Holes-and-Damage-with-Ease.png",
+          excerpt: "Cracks in drywall are unsightly but easy to repair. Achieve an invisible fix with minimal tools.",
+          content: `<p>Hairline cracks or larger holes can be repaired with joint compound and tape. Here's the professional method.</p>
+          <h4>Widen the crack</h4>
+          <p>Use a utility knife to V‑groove the crack, removing loose material. This allows the compound to bond. Vacuum out any dust.</p>
+          <h4>Apply tape and compound</h4>
+          <p>Embed paper or fiberglass tape over the crack, then apply a thin layer of joint compound. Let it dry. Fiberglass tape is stronger and easier to use.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Use a 6-inch taping knife for the first coat, then a 10-inch knife for the final coat to feather the edges.</div>
+          <h4>Sand and repeat</h4>
+          <p>Sand smooth, apply a second coat, and feather the edges. After drying, sand again with 220-grit sandpaper. Prime before painting for a seamless finish.</p>
+          <h4>When to call a pro</h4>
+          <p>If cracks are wide (over ¼ inch) or appear repeatedly, there may be structural issues. Consult a contractor for an assessment.</p>`
+        },
+        {
+          title: "How to install a smart thermostat",
+          category: "How‑To",
+          author: "Marcus Cole",
+          date: "Jan 30, 2026",
+          readTime: "7 min",
+          img: "https://pisces.bbystatic.com/image2/BestBuy_US/Gallery/DP_T_Smart_Thermostat_install_3.jpg",
+          excerpt: "Upgrade your home's efficiency with a smart thermostat. Save energy and control climate from your phone.",
+          content: `<p>Smart thermostats like Nest or Ecobee can reduce energy bills by up to 15%. Installation is straightforward.</p>
+          <h4>Turn off power</h4>
+          <p>Switch off the HVAC circuit breaker. Remove the old thermostat and label the wires (R, C, W, Y, G). Take a photo for reference.</p>
+          <h4>Mount the new base</h4>
+          <p>Attach the new backplate to the wall. Connect the wires to the corresponding terminals. If you don't have a C-wire, you may need a power adapter (included with most smart thermostats).</p>
+          <div class="tip-box"><strong>Pro tip:</strong> If you're not confident with wiring, hire an electrician. A miswired thermostat can damage your HVAC system.</div>
+          <h4>Attach the display</h4>
+          <p>Snap the thermostat onto the base, turn power back on, and follow the app setup. Program your schedule and connect to Wi-Fi for remote access.</p>
+          <h4>Energy savings</h4>
+          <p>Set the thermostat to lower temperatures when you're away or asleep. Most smart thermostats learn your habits and optimize automatically.</p>`
+        },
+        {
+          title: "How to build a DIY headboard",
+          category: "How‑To",
+          author: "Eleanor Vance",
+          date: "Feb 8, 2026",
+          readTime: "8 min",
+          img: "https://www.fiskavenue.com/cdn/shop/files/Headboard01_5a9bf18d-9c29-4dc3-90e8-988c1d295883.jpg?v=1757693682&width=1946",
+          excerpt: "A custom headboard can transform your bedroom. Build a stunning one with plywood, foam, and fabric.",
+          content: `<p>A tufted or upholstered headboard adds luxury. Measure your bed width, cut plywood to size, and add 2″ foam.</p>
+          <h4>Upholster</h4>
+          <p>Wrap foam and batting over the plywood, then cover with your chosen fabric. Staple at the back. Use a staple gun with ½-inch staples for a secure hold.</p>
+          <h4>Add buttons (optional)</h4>
+          <p>For a tufted look, drill holes, thread buttons, and pull tight to create pleats. Use a button-making kit or buy pre-made upholstery buttons.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Use a high-density foam (2-3 inches thick) for a plush feel. For a firm headboard, use 1-inch foam with extra batting.</div>
+          <p>Mount to the wall with French cleats or attach to the bed frame. French cleats are stronger and allow for easy removal.</p>
+          <h4>Fabric choices</h4>
+          <p>Velvet, linen, or wool are excellent choices. For a high-end look, consider leather or faux leather. Choose a fabric that complements your bedroom decor.</p>`
+        },
+        {
+          title: "How to refinish old furniture",
+          category: "How‑To",
+          author: "Marcus Cole",
+          date: "Jan 22, 2026",
+          readTime: "7 min",
+          img: "https://www.familyhandyman.com/wp-content/uploads/2017/05/FH12MAY_REFURN_13.jpg",
+          excerpt: "Give vintage furniture a new life with stripping, sanding, and oiling. No need to buy new.",
+          content: `<p>Restoring furniture is deeply satisfying. Start with a chemical ***** to remove old finish.</p>
+          <h4>Strip the finish</h4>
+          <p>Apply ***** generously, wait 15-20 minutes, then scrape off with a putty knife. Use steel wool for detailed areas. Work in a well-ventilated area.</p>
+          <h4>Sand and repair</h4>
+          <p>Use 120‑grit paper to smooth the wood. Fill dents with wood filler, then sand again. Progress to 220-grit for a smooth finish.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> For curved surfaces, use a sanding sponge or flexible sanding pads. They conform to the shape of the furniture.</div>
+          <h4>Apply finish</h4>
+          <p>Choose Danish oil, lacquer, or wax. Apply thin coats, sanding between each. Let dry and buff to a sheen. Danish oil is easy to apply and gives a warm, natural look.</p>
+          <h4>Hardware</h4>
+          <p>Replace or clean the hardware. Soak brass or copper pieces in vinegar and salt to restore their shine.</p>`
+        },
+        // Buyer's Guides (5)
+        {
+          title: "Best cordless drills for beginners in 2026",
+          category: "Buyer's Guide",
+          author: "Arjun Patel",
+          date: "Mar 1, 2026",
+          readTime: "9 min",
+          img: "https://www.outdoorlife.com/wp-content/uploads/2023/12/cordlessdrillopener.jpg?quality=85&w=1623",
+          excerpt: "We tested 10 beginner‑friendly drills. The winner? The DeWalt 20V Max – powerful, light, and intuitive.",
+          content: `<p>For DIY beginners, a cordless drill is the first tool to buy. We evaluated battery life, torque, and ergonomics.</p>
+          <h4>Top pick: DeWalt DCD771</h4>
+          <p>300 UWO (Unit Watts Out), 2‑speed gearbox, and a comfortable grip. Comes with two batteries and a charger. Perfect for most home tasks.</p>
+          <h4>Budget option: Black+Decker LDX120</h4>
+          <p>Lightweight and affordable, perfect for light drilling and assembly. 20V MAX battery, 11-position clutch, and LED work light.</p>
+          <h4>Premium choice: Milwaukee M18 Fuel</h4>
+          <p>Professional grade, brushless motor, and long battery life. Worth the investment for serious DIYers. Has a ½-inch metal chuck and 500 in-lbs of torque.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Consider a drill/driver kit that includes a set of drill bits and driver bits. This saves you money compared to buying separately.</div>
+          <h4>Comparison table</h4>
+          <ul>
+            <li><strong>DeWalt DCD771:</strong> $99, 1.5 Ah battery, 2 speeds, 300 UWO</li>
+            <li><strong>Black+Decker LDX120:</strong> $59, 1.5 Ah battery, 1 speed, 150 UWO</li>
+            <li><strong>Milwaukee M18 Fuel:</strong> $199, 2.0 Ah battery, brushless, 500 in-lbs</li>
+          </ul>`
+        },
+        {
+          title: "Best paint brands for DIYers reviewed",
+          category: "Buyer's Guide",
+          author: "Arjun Patel",
+          date: "Feb 20, 2026",
+          readTime: "8 min",
+          img: "https://www.bobvila.com/wp-content/uploads/2019/01/The-Best-Interior-Paint-Options.jpg",
+          excerpt: "We compare Sherwin‑Williams, Benjamin Moore, Farrow & Ball, and Valspar for coverage, durability, and finish.",
+          content: `<p>Not all paints are equal. We tested 5 popular brands on adhesion, washability, and color richness.</p>
+          <h4>Benjamin Moore Aura</h4>
+          <p>Excellent coverage and low VOCs. Perfect for luxury interiors. Self-priming and highly washable. Price: $65-80 per gallon.</p>
+          <h4>Sherwin‑Williams Emerald</h4>
+          <p>Durable and stain‑resistant. Great for high‑traffic areas. Contains antimicrobial agents. Price: $70-85 per gallon.</p>
+          <h4>Farrow & Ball</h4>
+          <p>Matte, chalky finish that's iconic. Requires careful application. Best for period properties. Price: $90-120 per gallon.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> For a budget-friendly option, consider Valspar Signature. It offers good coverage and washability at $35-45 per gallon.</div>
+          <h4>Comparison</h4>
+          <ul>
+            <li><strong>Coverage:</strong> Aura and Emerald cover in 1-2 coats. Farrow & Ball may need 3 coats.</li>
+            <li><strong>Durability:</strong> Emerald is the most durable. Aura is also excellent.</li>
+            <li><strong>Finish:</strong> Farrow & Ball has a unique matte finish. Aura has a beautiful sheen.</li>
+          </ul>`
+        },
+        {
+          title: "Essential tools every homeowner must own",
+          category: "Buyer's Guide",
+          author: "Arjun Patel",
+          date: "Jan 18, 2026",
+          readTime: "7 min",
+          img: "https://thediyplaybook.com/wp-content/uploads/2020/01/essential-homeowner-tools-scaled.jpg",
+          excerpt: "Start with a quality hammer, screwdriver set, tape measure, level, and utility knife. These 10 tools cover 90% of tasks.",
+          content: `<p>Every homeowner needs a basic toolkit. Here's our curated list of essentials.</p>
+          <h4>Hammer (16 oz.)</h4>
+          <p>Estwing or Stanley – steel handle for durability. A claw hammer is versatile for nails and demolition.</p>
+          <h4>Screwdriver set</h4>
+          <p>Multi‑bit set with Phillips and flathead. Consider a ratcheting screwdriver for speed.</p>
+          <h4>Level, tape measure, utility knife</h4>
+          <p>Add a stud finder and adjustable wrench. You're ready for most repairs. A 25-foot tape measure is ideal for most projects.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Invest in a cordless drill/driver as your first power tool. It will save you hours on projects.</div>
+          <h4>Additional tools</h4>
+          <ul>
+            <li>Pliers (needle-nose and slip-joint)</li>
+            <li>Adjustable wrench (10-inch)</li>
+            <li>Wire *****</li>
+            <li>Safety glasses and work gloves</li>
+          </ul>`
+        },
+        {
+          title: "Best budget-friendly power tools",
+          category: "Buyer's Guide",
+          author: "Arjun Patel",
+          date: "Feb 10, 2026",
+          readTime: "6 min",
+          img: "https://www.bobvila.com/wp-content/uploads/2020/08/The_Best_Power_Tool_Set_Option__DeWalt-20V-MAX-XR-Brushless-6-Tool-Combo-Kit.jpg?quality=85&w=768",
+          excerpt: "You don't need to spend a fortune. Ryobi, Bauer, and AmazonBasics offer great value for DIYers.",
+          content: `<p>We tested budget power tools under $100. The Ryobi 18V drill and Bauer circular saw performed surprisingly well.</p>
+          <h4>Ryobi Cordless Drill</h4>
+          <p>Comes with a battery, charger, and compact design. Great for beginners. The Ryobi ONE+ system has over 100 tools that share the same battery.</p>
+          <h4>Bauer Corded Jigsaw</h4>
+          <p>Precise cuts at a fraction of the price. Good for occasional use. Has variable speed and orbital action.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> For tools you'll use rarely, corded models are cheaper and more powerful. For frequent use, cordless is more convenient.</div>
+          <h4>AmazonBasics tools</h4>
+          <p>AmazonBasics offers a range of affordable power tools. They're basic but functional. Good for beginners on a tight budget.</p>
+          <h4>Safety note</h4>
+          <p>Always read the manual and wear safety glasses when using power tools. Cheap tools may lack safety features, so take extra precautions.</p>`
+        },
+        {
+          title: "Best smart home devices for under $100",
+          category: "Buyer's Guide",
+          author: "Arjun Patel",
+          date: "Mar 5, 2026",
+          readTime: "7 min",
+          img: "https://i.ytimg.com/vi/QXjOTlfiacg/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDTzVx2WGmHvpAdA3Epn6Ru2DVBkA",
+          excerpt: "Smart plugs, bulbs, and video doorbells that don't break the bank. Upgrade your home for less.",
+          content: `<p>Smart home tech is accessible. We reviewed 8 devices under $100.</p>
+          <h4>Kasa Smart Plug</h4>
+          <p>Voice‑controlled with Alexa and Google. Energy monitoring built‑in. Easy setup with the Kasa app.</p>
+          <h4>Wyze Cam v3</h4>
+          <p>HD video, night vision, and weather‑resistant. Under $40. Works with Alexa and Google.</p>
+          <h4>Philips Hue White bulbs</h4>
+          <p>Starter kit with bridge, dimmable, and app control. Good for creating ambiance.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Consider the Amazon Echo Dot (5th gen) at $49. It's a smart speaker and hub for many devices.</div>
+          <h4>Comparison</h4>
+          <ul>
+            <li><strong>Kasa Smart Plug:</strong> $19.99, works with all assistants</li>
+            <li><strong>Wyze Cam v3:</strong> $39.99, excellent night vision</li>
+            <li><strong>Philips Hue White:</strong> $69.99 (starter kit), reliable and expandable</li>
+          </ul>`
+        },
+        // Renovation & Design (5)
+        {
+          title: "10 kitchen upgrades that won't break the bank",
+          category: "Design",
+          author: "Sophia Hart",
+          date: "Feb 16, 2026",
+          readTime: "8 min",
+          img: "https://st.hzcdn.com/simgs/4b7114030024c668_14-2874/_.jpg",
+          excerpt: "Swap cabinet hardware, add a tile backsplash, update lighting – these 10 upgrades cost under $200 each.",
+          content: `<p>A kitchen refresh doesn't require a full renovation. Focus on high‑impact, low‑cost changes.</p>
+          <h4>1. New cabinet pulls</h4>
+          <p>Brass or matte black hardware instantly modernizes. Measure your existing holes to ensure compatibility. Cost: $20-60.</p>
+          <h4>2. Peel‑and‑stick backsplash</h4>
+          <p>Easy to install, waterproof, and stylish. Choose from subway tile, mosaic, or geometric patterns. Cost: $40-100.</p>
+          <h4>3. Under‑cabinet lighting</h4>
+          <p>LED strips add drama and functionality. They make the kitchen feel larger and more luxurious. Cost: $30-80.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Replace the faucet with a modern pull-down model. Cost: $100-200. It's a high-touch upgrade that makes a big difference.</div>
+          <h4>4. Paint the cabinets</h4>
+          <p>Use a high-quality cabinet paint. Prep work is critical — clean, sand, and prime thoroughly. Cost: $50-100 for paint.</p>
+          <h4>5. Open shelving</h4>
+          <p>Remove a few upper cabinet doors and install open shelves. Display your favorite dishes and glassware. Cost: $40-80.</p>
+          <h4>6. New light fixtures</h4>
+          <p>Update the pendant lights or chandelier. Modern fixtures can transform the room's feel. Cost: $80-200.</p>
+          <h4>7. Window treatments</h4>
+          <p>Roman shades or plantation shutters add elegance. Look for affordable options online. Cost: $50-150.</p>
+          <h4>8. New sink or faucet</h4>
+          <p>A farmhouse sink or modern faucet is a game-changer. Cost: $150-300 for faucet, $200-500 for sink.</p>
+          <h4>9. Refresh grout</h4>
+          <p>Clean and re-grout tiles for a fresh look. Grout paint is also an option. Cost: $10-30.</p>
+          <h4>10. Add plants and accessories</h4>
+          <p>Herbs, flowers, and decorative bowls add life and color. Cost: $20-50.</p>`
+        },
+        {
+          title: "Bathroom makeover on a $500 budget",
+          category: "Design",
+          author: "Sophia Hart",
+          date: "Jan 25, 2026",
+          readTime: "7 min",
+          img: "https://images.squarespace-cdn.com/content/v1/5ab2057d5b409b46dbb5b5ee/ff40d4a0-0559-48f3-9160-591fec8d92ea/H16-KvdB-Lo-Res-153.jpg",
+          excerpt: "With $500, you can replace the vanity mirror, add a new faucet, paint, and upgrade accessories.",
+          content: `<p>A bathroom refresh can be done for less than $500. We show you how.</p>
+          <h4>Paint the walls</h4>
+          <p>A fresh coat in a muted green or navy adds depth. Use a satin or semi-gloss finish for durability in moisture. Cost: $30-50.</p>
+          <h4>Update the mirror and light</h4>
+          <p>A round mirror and modern sconce change the whole feel. Look for sales at home improvement stores. Cost: $80-150.</p>
+          <h4>New faucet and shower head</h4>
+          <p>Brass or matte black fixtures look premium. A rain shower head adds a spa-like feel. Cost: $100-200.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Replace the toilet seat with a soft-close model. It's a small upgrade that feels luxurious. Cost: $30-50.</div>
+          <h4>Accessories</h4>
+          <p>New towels, a bath mat, and coordinating accessories tie the room together. Add a plant for freshness. Cost: $50-100.</p>
+          <h4>Budget breakdown</h4>
+          <ul>
+            <li>Paint: $40</li>
+            <li>Mirror + lighting: $120</li>
+            <li>Faucet + shower head: $150</li>
+            <li>Accessories: $80</li>
+            <li>Toilet seat: $40</li>
+            <li>Total: $430 (with buffer for unexpected costs)</li>
+          </ul>`
+        },
+        {
+          title: "Living room decorating tips for small spaces",
+          category: "Design",
+          author: "Sophia Hart",
+          date: "Feb 5, 2026",
+          readTime: "6 min",
+          img: "https://decormatters-blog-uploads.s3.amazonaws.com/colorful_studio_apartment_small_space_decor_ideas_97f538bd33.jpeg",
+          excerpt: "Use mirrors, light colors, multi‑functional furniture, and vertical storage to make a small living room feel spacious.",
+          content: `<p>Small spaces can feel open and airy with the right strategies.</p>
+          <h4>Mirrors</h4>
+          <p>Place opposite a window to reflect light. A large mirror can make the room feel twice as large. Choose a decorative frame to add personality.</p>
+          <h4>Nesting tables</h4>
+          <p>Flexible surface that can be tucked away. They're perfect for small spaces where you need extra table space occasionally.</p>
+          <h4>Vertical storage</h4>
+          <p>Floating shelves draw the eye upward and make the room feel taller. Use them for books, plants, and curated objects.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Use furniture with legs rather than solid bases. Exposed floor space makes the room feel larger.</div>
+          <h4>Light colors</h4>
+          <p>Light walls, furniture, and flooring reflect light. Add pops of color with accessories that can be easily changed.</p>
+          <h4>Multi-functional furniture</h4>
+          <p>Ottomans with storage, sofa beds, and folding desks maximize functionality without cluttering the space.</p>`
+        },
+        {
+          title: "7 ways to add curb appeal instantly",
+          category: "Design",
+          author: "Sophia Hart",
+          date: "Mar 2, 2026",
+          readTime: "6 min",
+          img: "https://cdn10.phillymag.com/wp-content/uploads/sites/3/2018/09/renoviso-curb-appeal.jpg",
+          excerpt: "Paint your front door, add planters, upgrade house numbers, and install solar lights – instant charm.",
+          content: `<p>Curb appeal is the first impression. These 7 projects are low‑cost and high‑impact.</p>
+          <h4>1. Front door color</h4>
+          <p>A bold red or deep blue door is welcoming. Use a high-quality exterior paint. Cost: $20-40.</p>
+          <h4>2. Landscape lighting</h4>
+          <p>Solar path lights add magic at night. They're easy to install and require no wiring. Cost: $30-60.</p>
+          <h4>3. House numbers</h4>
+          <p>Large, modern numerals make a statement. Choose a style that complements your home's architecture. Cost: $20-40.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Add a fresh doormat and seasonal wreath. They're simple but effective. Cost: $20-30.</div>
+          <h4>4. Planters and flowers</h4>
+          <p>Colorful flowers in decorative planters add life and color. Choose low-maintenance perennials for long-term appeal. Cost: $30-80.</p>
+          <h4>5. Mailbox upgrade</h4>
+          <p>Replace a tired mailbox with a modern design. Look for one that matches your home's style. Cost: $40-80.</p>
+          <h4>6. Pressure wash</h4>
+          <p>Clean the driveway, walkways, and siding. This removes grime and makes everything look fresh. Cost: $0 (if you have a pressure washer) or $40-80 to rent.</p>
+          <h4>7. Shutters or trim</h4>
+          <p>Paint or replace shutters and trim. A fresh color can change the entire look of your home. Cost: $50-150.</p>`
+        },
+        {
+          title: "Modern farmhouse style on a budget",
+          category: "Design",
+          author: "Sophia Hart",
+          date: "Jan 10, 2026",
+          readTime: "8 min",
+          img: "https://assets.architecturaldesigns.com/cdn-cgi/image/width=3840,quality=75,format=auto,slow-connection-quality=50/plan_assets/324991250/original/51762HZ-001-Exterior-Render_1771340101.jpg",
+          excerpt: "Shiplap, neutral tones, vintage accessories, and natural textures – achieve the look without overspending.",
+          content: `<p>Modern farmhouse is all about warmth and simplicity. Use shiplap accent walls, neutral rugs, and rustic wood.</p>
+          <h4>Shiplap DIY</h4>
+          <p>Use plywood strips painted white for an instant farmhouse feel. They're cheaper than real shiplap and easy to install with a nail gun. Cost: $100-200 for a feature wall.</p>
+          <h4>Vintage finds</h4>
+          <p>Thrifted baskets, mason jars, and enamelware add character. Look for antique stores and online marketplaces. Cost: $20-50.</p>
+          <h4>Natural textures</h4>
+          <p>Linen, wool, and jute bring the look together. Use them in pillows, throws, and rugs. Cost: $50-100.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Replace cabinet hardware with black or brass cup pulls. They're quintessentially farmhouse and affordable.</div>
+          <h4>Color palette</h4>
+          <p>White, cream, beige, and muted greens create a calming backdrop. Add warmth with wood tones and black accents.</p>
+          <h4>Key pieces</h4>
+          <ul>
+            <li>Slipcovered sofa (white or linen)</li>
+            <li>Wooden coffee table</li>
+            <li>Rustic shelves</li>
+            <li>Vintage-inspired lighting</li>
+          </ul>`
+        },
+        // Maintenance & Seasonal (5)
+        {
+          title: "Fall home maintenance checklist",
+          category: "Seasonal",
+          author: "Liam O'Connor",
+          date: "Oct 1, 2026",
+          readTime: "7 min",
+          img: "https://propertyshopinc.com/wp-content/uploads/2018/10/Fall-Maintenance.jpg",
+          excerpt: "Clean gutters, inspect your roof, service the furnace, and seal drafts before winter arrives.",
+          content: `<p>Fall is the time to prepare. A thorough maintenance check can prevent costly winter damage.</p>
+          <h4>Gutter cleaning</h4>
+          <p>Remove leaves and debris to prevent ice dams. Use a gutter scoop and hose to flush downspouts. Consider installing gutter guards for long-term ease.</p>
+          <h4>Furnace tune‑up</h4>
+          <p>Replace filter and schedule a professional inspection. Clean ducts if needed. A well-maintained furnace is more efficient and lasts longer.</p>
+          <h4>Seal windows and doors</h4>
+          <p>Use weatherstripping to keep the cold out. Check for drafts with a candle or incense stick. Cost: $20-50.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Disconnect garden hoses and drain outdoor faucets to prevent freezing and bursting pipes.</div>
+          <h4>Roof inspection</h4>
+          <p>Look for missing or damaged shingles. Check flashing around chimneys and vents. Address issues before winter snow.</p>
+          <h4>Chimney cleaning</h4>
+          <p>If you have a fireplace, schedule a professional cleaning to prevent chimney fires. Cost: $150-250.</p>`
+        },
+        {
+          title: "Winterizing your home: 15 essential steps",
+          category: "Seasonal",
+          author: "Liam O'Connor",
+          date: "Nov 10, 2026",
+          readTime: "9 min",
+          img: "https://www.spauldingdecon.com/wp-content/uploads/2024/10/63990ae83ce750f3251caf44_Blog_Post_Winterize-your-home.jpeg",
+          excerpt: "From pipe insulation to roof snow guards, here's how to protect your home from harsh winter conditions.",
+          content: `<p>Winter can be brutal. Follow these steps to stay safe and warm.</p>
+          <h4>1. Insulate pipes</h4>
+          <p>Use foam sleeves on exposed pipes to prevent freezing. Pay special attention to pipes in unheated areas like garages and crawl spaces.</p>
+          <h4>2. Check attic insulation</h4>
+          <p>Add insulation if needed to reduce heat loss. R-38 to R-60 is recommended for most climates.</p>
+          <h4>3. Protect outdoor faucets</h4>
+          <p>Shut off water and drain outdoor spigots. Use insulated covers for additional protection.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Install storm windows or plastic film on older windows to reduce drafts and heat loss.</div>
+          <h4>4. Clean and inspect the furnace</h4>
+          <p>Replace the filter monthly during heavy use. Consider a programmable thermostat for energy savings.</p>
+          <h4>5. Check smoke and CO detectors</h4>
+          <p>Replace batteries and test each unit. Carbon monoxide is a silent danger in winter.</p>
+          <h4>6. Trim tree branches</h4>
+          <p>Remove branches that could fall on your house during a snowstorm.</p>
+          <h4>7. Stock up on supplies</h4>
+          <p>Keep salt, sand, shovels, and emergency supplies (blankets, flashlights, etc.) ready.</p>
+          <h4>8. Reverse ceiling fans</h4>
+          <p>Clockwise rotation pushes warm air down.</p>
+          <h4>9. Insulate water heater</h4>
+          <p>Add a water heater blanket to reduce heat loss.</p>
+          <h4>10. Service the snowblower</h4>
+          <p>Check oil, fuel, and spark plug before the first snow.</p>
+          <h4>11. Inspect the roof</h4>
+          <p>Look for loose shingles and repair them.</p>
+          <h4>12. Clean the chimney</h4>
+          <p>If you use a fireplace, have it professionally cleaned.</p>
+          <h4>13. Seal cracks in the foundation</h4>
+          <p>Prevent drafts and pests from entering.</p>
+          <h4>14. Install snow guards</h4>
+          <p>Prevent snow and ice from sliding off the roof dangerously.</p>
+          <h4>15. Review emergency plans</h4>
+          <p>Know how to shut off water, gas, and electricity in an emergency.</p>`
+        },
+        {
+          title: "Spring cleaning checklist for homeowners",
+          category: "Seasonal",
+          author: "Liam O'Connor",
+          date: "Mar 20, 2026",
+          readTime: "7 min",
+          img: "https://www.connectedmanagement.com/images/easyblog_images/SpringCleaning.png",
+          excerpt: "Spring is the time for deep cleaning: windows, carpets, upholstery, and outdoor spaces. A fresh start.",
+          content: `<p>Spring cleaning is a tradition for good reason. It refreshes your home and improves air quality.</p>
+          <h4>Windows</h4>
+          <p>Clean inside and out. Check for broken seals. Use a squeegee and a vinegar-water solution for streak-free glass.</p>
+          <h4>Carpets and rugs</h4>
+          <p>Steam clean to remove allergens. Rent a machine or hire a professional for deep cleaning.</p>
+          <h4>Outdoor spaces</h4>
+          <p>Power wash patios, decks, and siding. Remove debris and winter grime. Cost: $50-100 for rentals.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Declutter and donate items you no longer need. Spring cleaning is a great opportunity to simplify your home.</div>
+          <h4>Kitchen and appliances</h4>
+          <p>Clean the refrigerator coils, oven, and dishwasher. Descale the coffee maker and clean the garbage disposal with citrus peels.</p>
+          <h4>HVAC system</h4>
+          <p>Replace air filters and schedule an AC tune-up before summer. Clean vents and ducts for better air quality.</p>
+          <h4>Walls and ceilings</h4>
+          <p>Wash walls and baseboards. Touch up paint if needed. Use a magic eraser for scuff marks.</p>`
+        },
+        {
+          title: "Summer outdoor DIY projects",
+          category: "Seasonal",
+          author: "Liam O'Connor",
+          date: "Jun 5, 2026",
+          readTime: "6 min",
+          img: "https://i.pinimg.com/736x/b1/3e/07/b13e07dbf20e30d028d8a0713b92c8b8.jpg",
+          excerpt: "Build a fire pit, refinish your deck, or plant a pollinator garden – fun projects for long summer days.",
+          content: `<p>Summer is perfect for outdoor improvements. Here are three satisfying DIYs.</p>
+          <h4>Fire pit</h4>
+          <p>Use concrete blocks and gravel – simple and sociable. Choose a location away from overhanging branches. Cost: $100-200.</p>
+          <h4>Deck refinishing</h4>
+          <p>Clean, sand, and apply a fresh stain or sealant. This protects the wood and extends its life. Cost: $50-150 for materials.</p>
+          <h4>Garden border</h4>
+          <p>Use stones or wood to define planting beds. This prevents grass from encroaching and adds structure. Cost: $30-80.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Install a rain barrel to collect water for your garden. It saves water and reduces runoff. Cost: $50-100.</div>
+          <h4>Outdoor lighting</h4>
+          <p>Add solar lights along pathways and in the garden. They're easy to install and create a magical atmosphere at night.</p>
+          <h4>Paint or stain the fence</h4>
+          <p>Refresh your fence with a coat of paint or stain. This improves curb appeal and protects the wood.</p>`
+        },
+        {
+          title: "Monthly home maintenance schedule",
+          category: "Seasonal",
+          author: "Liam O'Connor",
+          date: "Jan 1, 2026",
+          readTime: "8 min",
+          img: "https://www.printablee.com/postpic/2023/01/interior-home-maintenance-checklist-printablen_11292.jpg",
+          excerpt: "A month‑by‑month calendar of essential maintenance tasks to keep your home in top condition year‑round.",
+          content: `<p>Prevent problems before they happen. Follow this monthly schedule.</p>
+          <h4>January</h4>
+          <p>Check smoke detectors, test sump pump. Inspect for ice dams on the roof. Clean gutters if needed.</p>
+          <h4>February</h4>
+          <p>Check for drafts and add weatherstripping. Inspect the furnace and change filters. Look for frozen pipes.</p>
+          <h4>March</h4>
+          <p>Inspect the roof for winter damage. Clean gutters and downspouts. Check for leaks after snowmelt.</p>
+          <div class="tip-box"><strong>Pro tip:</strong> Set reminders on your phone for these monthly tasks. Consistency prevents costly repairs.</div>
+          <h4>April</h4>
+          <p>Inspect roof, clean gutters. Check the AC unit and schedule a tune-up. Prepare the garden.</p>
+          <h4>May</h4>
+          <p>Service air conditioning, clean dryer vent. Check for pests. Clean windows and screens.</p>
+          <h4>June</h4>
+          <p>Maintain the lawn and garden. Check irrigation systems. Inspect the deck and patio.</p>
+          <h4>July</h4>
+          <p>Service air conditioning, clean dryer vent. Check for pests. Clean the barbecue.</p>
+          <h4>August</h4>
+          <p>Inspect the roof and gutters. Prepare for fall. Check for signs of wear on the exterior.</p>
+          <h4>September</h4>
+          <p>Inspect and clean the chimney. Prepare the furnace for winter. Seal cracks in the foundation.</p>
+          <h4>October</h4>
+          <p>Drain water heater, winterize irrigation. Clean gutters. Store outdoor furniture.</p>
+          <h4>November</h4>
+          <p>Check insulation and weatherstripping. Inspect the roof for missing shingles. Clean gutters.</p>
+          <h4>December</h4>
+          <p>Check smoke detectors and CO alarms. Inspect the furnace. Keep vents clear of snow and ice.</p>`
+        }
+      ];
+
+      // ----- RENDER POSTS (for Blog page) -----
+      const grid = document.getElementById('blogGrid');
+      const homeGrid = document.getElementById('homeBlogGrid');
+      let currentFilter = 'all';
+
+      function renderPosts(filter = 'all', targetGrid = grid) {
+        if (!targetGrid) return;
+        targetGrid.innerHTML = '';
+        const filtered = filter === 'all' ? posts : posts.filter(p => p.category === filter);
+        // Show only first 6 on home page
+        const displayPosts = targetGrid === homeGrid ? filtered.slice(0, 6) : filtered;
+        displayPosts.forEach((post, index) => {
+          const card = document.createElement('article');
+          card.className = 'post-card';
+          card.setAttribute('data-aos', 'zoom-in-up');
+          card.setAttribute('data-aos-delay', 700 + (index % 6) * 80);
+
+          const img = document.createElement('img');
+          img.className = 'post-img';
+          img.src = post.img;
+          img.alt = post.title;
+          img.loading = 'lazy';
+
+          const contentDiv = document.createElement('div');
+          contentDiv.className = 'post-content';
+
+          const cat = document.createElement('div');
+          cat.className = 'post-category';
+          cat.textContent = post.category;
+
+          const title = document.createElement('h3');
+          title.className = 'post-title';
+          title.innerHTML = `<a href="#">${post.title}</a>`;
+
+          const meta = document.createElement('div');
+          meta.className = 'post-meta';
+          meta.innerHTML = `<span><i class="far fa-user"></i> ${post.author}</span> <span><i class="far fa-calendar-alt"></i> ${post.date}</span> <span><i class="far fa-clock"></i> ${post.readTime}</span>`;
+
+          const excerpt = document.createElement('p');
+          excerpt.className = 'post-excerpt';
+          excerpt.textContent = post.excerpt;
+
+          const btn = document.createElement('button');
+          btn.className = 'read-more-btn';
+          btn.innerHTML = 'Read more <i class="fas fa-arrow-right"></i>';
+
+          const expanded = document.createElement('div');
+          expanded.className = 'post-expanded';
+          expanded.innerHTML = post.content;
+
+          btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            handleFluffyClick(e);
+            const isOpen = expanded.style.display === 'block';
+            expanded.style.display = isOpen ? 'none' : 'block';
+            btn.innerHTML = isOpen ? 'Read more <i class="fas fa-arrow-right"></i>' : 'Read less <i class="fas fa-arrow-up"></i>';
+            if (isOpen === false) { AOS.refresh(); }
+          });
+
+          contentDiv.append(cat, title, meta, excerpt, btn, expanded);
+          card.append(img, contentDiv);
+          targetGrid.appendChild(card);
+        });
+        AOS.refresh();
+      }
+
+      // Render both grids
+      renderPosts('all', grid);
+      renderPosts('all', homeGrid);
+
+      // Expose functions globally
+      window.filterCategory = function(cat) {
+        currentFilter = cat;
+        renderPosts(cat, grid);
+        showPage('blog');
+      };
+
+      window.searchPosts = function() {
+        const query = document.getElementById('searchInput').value.toLowerCase().trim();
+        if (!query) { renderPosts(currentFilter, grid); return; }
+        const filtered = posts.filter(p => p.title.toLowerCase().includes(query) || p.category.toLowerCase().includes(query));
+        grid.innerHTML = '';
+        filtered.forEach((post, index) => {
+          const card = document.createElement('article');
+          card.className = 'post-card';
+          card.setAttribute('data-aos', 'zoom-in-up');
+          card.setAttribute('data-aos-delay', 700 + (index % 6) * 80);
+          const img = document.createElement('img');
+          img.className = 'post-img';
+          img.src = post.img;
+          img.alt = post.title;
+          img.loading = 'lazy';
+          const contentDiv = document.createElement('div');
+          contentDiv.className = 'post-content';
+          const cat = document.createElement('div');
+          cat.className = 'post-category';
+          cat.textContent = post.category;
+          const title = document.createElement('h3');
+          title.className = 'post-title';
+          title.innerHTML = `<a href="#">${post.title}</a>`;
+          const meta = document.createElement('div');
+          meta.className = 'post-meta';
+          meta.innerHTML = `<span><i class="far fa-user"></i> ${post.author}</span> <span><i class="far fa-calendar-alt"></i> ${post.date}</span> <span><i class="far fa-clock"></i> ${post.readTime}</span>`;
+          const excerpt = document.createElement('p');
+          excerpt.className = 'post-excerpt';
+          excerpt.textContent = post.excerpt;
+          const btn = document.createElement('button');
+          btn.className = 'read-more-btn';
+          btn.innerHTML = 'Read more <i class="fas fa-arrow-right"></i>';
+          const expanded = document.createElement('div');
+          expanded.className = 'post-expanded';
+          expanded.innerHTML = post.content;
+          btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            handleFluffyClick(e);
+            const isOpen = expanded.style.display === 'block';
+            expanded.style.display = isOpen ? 'none' : 'block';
+            btn.innerHTML = isOpen ? 'Read more <i class="fas fa-arrow-right"></i>' : 'Read less <i class="fas fa-arrow-up"></i>';
+            AOS.refresh();
+          });
+          contentDiv.append(cat, title, meta, excerpt, btn, expanded);
+          card.append(img, contentDiv);
+          grid.appendChild(card);
+        });
+        AOS.refresh();
+        showPage('blog');
+      };
+
+      // ----- PAGE NAVIGATION -----
+      window.showPage = function(page) {
+        document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+        const target = document.getElementById('page-' + page);
+        if (target) target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const hero = document.getElementById('heroSection');
+        if (page === 'home') {
+          hero.style.display = 'block';
+        } else {
+          hero.style.display = 'none';
+        }
+        if (page === 'blog') {
+          renderPosts(currentFilter, grid);
+        }
+        AOS.refresh();
+      };
+
+      // ----- CONTACT FORM -----
+      window.handleContact = function(e) {
+        e.preventDefault();
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const country = document.getElementById('contactCountry').value.trim();
+        const state = document.getElementById('contactState').value.trim();
+        const zip = document.getElementById('contactZip').value.trim();
+        const phone = document.getElementById('contactPhone').value.trim();
+        const message = document.getElementById('contactMessage').value.trim();
+
+        if (!name || !email || !message) {
+          document.getElementById('formFeedback').textContent = 'Please fill in all required fields.';
+          document.getElementById('formFeedback').style.color = '#c0392b';
+          return;
+        }
+
+        document.getElementById('formFeedback').textContent = '✓ Message sent! We\'ll get back to you shortly.';
+        document.getElementById('formFeedback').style.color = '#27ae60';
+        document.getElementById('contactForm').reset();
+        setTimeout(() => {
+          document.getElementById('formFeedback').textContent = '';
+        }, 5000);
+      };
+
+      // ----- NEWSLETTER -----
+      window.subscribeNewsletter = function() {
+        const email = document.getElementById('newsletterEmail').value.trim();
+        if (!email) {
+          alert('Please enter a valid email address.');
+          return;
+        }
+        alert('✓ Thank you for subscribing! You\'ll receive our weekly newsletter.');
+        document.getElementById('newsletterEmail').value = '';
+      };
+
+      // ----- BACK TO TOP -----
+      const backBtn = document.getElementById('backTop');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+          backBtn.classList.add('visible');
+        } else {
+          backBtn.classList.remove('visible');
+        }
+      });
+
+      window.addEventListener('load', function() {
+        showPage('home');
+        AOS.refresh();
+      });
+
+    })();
+  </script>
+
+  <!-- Open Graph / Schema -->
+  <meta property="og:title" content="Haven & Hearth – luxury DIY & home improvement" />
+  <meta property="og:description" content="Curated guides, renovation wisdom, and timeless design." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Haven & Hearth",
+      "description": "Luxury home improvement and DIY blog.",
+      "url": "https://havenandhearth.com"
+    }
+  </script>
+</body>
+</html>
